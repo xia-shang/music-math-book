@@ -25,7 +25,7 @@
                     │ pitch-class sets                      │ pitch-class sets
                     ▼                                       ▼
        ┌────────────────────────┐              ┌────────────────────────┐
-       │  Ch. 6  Harmony        │              │  Ch. 9  Topology       │
+        │  Ch. 6  Harmony        │              │  Ch. 9  Tonal Space    │
        └────────────────────────┘              └────────────────────────┘
 
       Ch. 5, 6 ──▶ Ch. 7  Rhythm ──▶ Ch. 8  Melody

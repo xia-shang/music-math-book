@@ -300,12 +300,16 @@ The denominators $12, 41, 53$ are exactly the best answers to "how many equal di
 
 ### 4.4.3 Changing the Equivalence Relation: 22 Shruti and Bohlen–Pierce
 
+::: details Optional: Systems Without Octave Equivalence
+
 All the discussion above assumes octave equivalence. But that assumption can be changed:
 
 - **22 shruti**: the Indian classical tradition divides the octave into 22 "microtones," about $54.545$ ¢ each. It is not an equal division, and the 22 notes differ somewhat across sources, but it shows that "the number of degrees in an octave" need not be 12;
 - **Bohlen–Pierce**: takes $3:1$ (the **tritave**, $1901.955$ ¢) as the equivalence unit and divides it into 13 equal parts, $1901.955/13 = 146.304$ ¢ each. It has no octave equivalence, and the scale sounds "unlike any traditional music," but it is a self-consistent mathematical system.
 
 These two examples remind us: octave equivalence in Chapter 2 is a **postulate**, not a theorem. Replace it, and pitch geometry becomes a different circle (circumference $1901.955$ instead of $1200$), and all of "consonance," "scale," and "transposition" must be redefined.
+
+:::
 
 ### 4.4.4 Hands-On: Printing the Error Budget
 

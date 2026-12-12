@@ -27,37 +27,15 @@ Start with a thought experiment. Draw a random number between 20 Hz and 20 kHz, 
 
 Why? Because the brain is not a passive tape recorder. At every instant it predicts, from the sounds already heard, what will happen in the next moment: roughly what register the next note will be in, how long the gap will be, how loud. When the prediction succeeds, the neural activity is "cheap"; when it fails, there is surprise. Music works because it makes surprise happen at a controlled rate: predictable most of the time, with an occasional surprise.
 
-In the language of information theory, let the $t$-th auditory event be $x_t$; by the time the listener hears it, the listener already holds a conditional probability distribution $p(x_t \mid x_{1:t-1})$. Then the surprise of this event is
+Intuitively, the harder an event is to predict, the more information it carries when it occurs; a fully expected event brings almost no new information. For now, treat this as one way to think about music, without the probability formula. Chapter 8 formally defines "surprise" and "entropy" and discusses what this model can—and cannot—explain.
 
-$$
-e_t = -\log_2 p(x_t \mid x_{1:t-1}) \quad \text{bit}.
-$$
-
-If the predictive distribution matches the event's true conditional distribution, the expectation of the surprise over $x_t$ is the conditional entropy $H(X_t\mid X_{1:t-1})$; the average surprise over a finite sample is an estimate of it. Chapter 8 will use this to quantify melody. For now you only need one intuition: **the less likely an event, the more information it carries; music plays with the size of that information.**
-
-<Box kind="definition" title="Definition 0.1 (Surprise)">
-
-Let the listener's predictive distribution for the next event be $p(x_t \mid x_{1:t-1})$. Then the surprise carried by the occurrence of event $x_t$ is
-$$
-e_t = -\log_2 p(x_t \mid x_{1:t-1}) \quad \text{bit}.
-$$
-Properties:
-
-1. $e_t \ge 0$, and $e_t = 0$ when $p = 1$ (fully expected);
-2. The smaller the probability, the larger the surprise;
-3. If the predictive distribution equals the true conditional distribution, the expectation of the surprise is the conditional entropy $H(X_t\mid X_{1:t-1})$; the sample mean over many events estimates it.
-
-Boundary: this is only a descriptive model. It does not claim the brain actually computes logarithms; it characterizes the "degree of unexpectedness," not emotion itself.
-
-</Box>
-
-Within this framework the role of the scale is very clear: it cuts the continuous frequency axis into a finite set of labels. With 12 equiprobable pitch classes in an octave, the uncertainty of the choice is only $\log_2 12$; if instead frequency could take any value from 20 Hz to 20 kHz at 1 Hz resolution, the uncertainty is close to $\log_2 19981$. The two differ by about a factor of 4 (see Table 4 of Experiment 0.1). In other words, the scale compresses a vast range of choices into "a dozen or so predictable labels."
+Within this framework the role of the scale is very clear: it cuts the continuous frequency axis into a finite set of labels. If the 12 pitch classes in an octave are assumed equiprobable, the entropy of one choice is $\log_2 12$. If every frequency from 20 Hz to 20 kHz at 1 Hz intervals is treated as a candidate, also with equal probability, the entropy is about $\log_2 19981$. The two differ by about a factor of 4 (see Table 4 of Experiment 0.1).
 
 What is being compared here is only the **alphabet size of a single choice**, not the actual bit rate of music: pitch classes can also appear in different octaves, and real events are not necessarily equiprobable. It illustrates the intuition behind discretization, not a law about music's compression ratio.
 
 This does not mean that simpler music is better. A metronome is perfectly predictable and therefore boring; white noise is wholly unpredictable and therefore incomprehensible. Music stands between the two: it offers an alphabet small enough for patterns to form, and leaves enough ways of combining them that patterns can keep being broken.
 
-<Box kind="definition" title="Definition 0.2 (Pitch class and scale)">
+<Box kind="definition" title="Definition 0.1 (Pitch class and scale)">
 
 Two frequencies $f$ and $f'$ are **octave-equivalent** if there is an integer $k$ with $f' = 2^k f$. Under this equivalence relation, an equivalence class is called a **pitch class**. Written in the pitch coordinate $p = 1200\log_2(f/f_0) \bmod 1200$, a pitch class takes values in the half-open interval $[0, 1200)$.
 
@@ -70,7 +48,7 @@ with one of its elements designated as the tonic. When $n = 7$ and the successiv
 
 </Box>
 
-Note that "octave equivalence" in Definition 0.2 is not a mathematical theorem but Postulate 0.2 — we choose to treat $f$ and $2f$ as the same pitch class because a strong octave similarity exists in auditory perception, not because mathematics requires it, and not because the two are indistinguishable in height. Under a different equivalence relation the definition of a scale still holds; it simply no longer yields the music familiar to this book.
+Note that "octave equivalence" in Definition 0.1 is not a mathematical theorem but Postulate 0.2 — we choose to treat $f$ and $2f$ as the same pitch class because a strong octave similarity exists in auditory perception, not because mathematics requires it, and not because the two are indistinguishable in height. Under a different equivalence relation the definition of a scale still holds; it simply no longer yields the music familiar to this book.
 
 <Box kind="pitfall" title="Common misconception: the more predictable the better">
 
@@ -111,35 +89,7 @@ Basis: the Weber–Fechner law and discrimination experiments — within the fre
 
 Of these five postulates, the first four are modeling assumptions about the world and perception; the fifth is "how we look at the world." The theorems in every later chapter may use only these postulates, that chapter's definitions, and explicitly introduced mathematical premises.
 
-Now for the single formal theorem of this chapter. It looks almost like a truism, but it is the reason a great many formulas in this book can be added together.
-
-<Box kind="theorem" title="Theorem 0.1 (The additive structure of intervals)">
-
-Let $f_1, f_2, f_3 > 0$ and define the map from ratios to intervals $\varphi(r) = 1200\log_2 r$ ($r>0$). Then
-$$
-\varphi\!\left(\frac{f_3}{f_1}\right)
-= \varphi\!\left(\frac{f_3}{f_2}\right)
-+ \varphi\!\left(\frac{f_2}{f_1}\right).
-$$
-Equivalently: multiplication of frequency ratios corresponds to addition of cent coordinates. If intervals are regarded as "ratios," all intervals form an abelian group, and $\varphi$ maps this group isomorphically onto the additive group of the reals.
-
-</Box>
-
-<Box kind="proof" title="Proof">
-
-By the definition of $\varphi$,
-$$
-\varphi\!\left(\frac{f_3}{f_1}\right)
-= 1200\log_2\frac{f_3}{f_1}
-= 1200\left(\log_2\frac{f_3}{f_2} + \log_2\frac{f_2}{f_1}\right)
-= \varphi\!\left(\frac{f_3}{f_2}\right)
-+ \varphi\!\left(\frac{f_2}{f_1}\right).
-$$
-The second step uses the multiplicative property of logarithms $\log(xy) = \log x + \log y$. For the group isomorphism: the positive reals under multiplication form an abelian group, and $\varphi(r)=1200\log_2 r$ is a bijective homomorphism onto the additive group $(\mathbb{R}, +)$, hence an isomorphism. $\blacksquare$
-
-</Box>
-
-One immediate corollary: an octave is exactly 1200 cents, each semitone of 12-tone equal temperament is exactly 100 cents, and any interval can be split into a sum of smaller intervals. Chapter 2 upgrades this theorem to a formal group-theoretic statement; the tuning errors of Chapter 4 and the harmonic distances of Chapter 6 are also computed in this additive coordinate.
+Keep one calculation intuition in mind: multiplying frequency ratios corresponds to adding cent values. For example, $3:2$ times $4:3$ gives $2:1$, so the corresponding intervals add to an octave. Chapter 2 formally proves that the logarithmic coordinate turns multiplication of positive real numbers into addition of real numbers; Chapter 4's tuning errors and Chapter 6's harmony distances use the same property.
 
 With postulates and coordinates in hand, the route through the book can be summarized in one diagram:
 
@@ -148,7 +98,7 @@ Ch. 0 (postulates + cent coordinate + tools)
 ├─ Physics line:   Ch. 1 Vibration ─▶ Ch. 3 Consonance ─▶ Ch. 4 Tuning ─▶ Ch. 5 Scales ─▶ Ch. 6 Harmony
 ├─ Perception line: Ch. 2 Pitch ─▶ Ch. 3 Consonance
 ├─ Time line:      Ch. 7 Rhythm ─▶ Ch. 8 Melody
-└─ Structure line: Ch. 6 Harmony ─▶ Ch. 9 Topology of tonality
+└─ Structure line: Ch. 6 Harmony ─▶ Ch. 9 Tonal space
 Appendices A–E: math reference / code environment / glossary / further reading / exercise answers
 ```
 
@@ -287,20 +237,20 @@ A5             880.000              1200.0
 同样 +10 Hz，低音区接近一个半音，高音区只剩五分之一。
 听觉比较的是「比值」，不是「差值」。
 
-表 3：220 Hz 与 880 Hz 的「中点」在哪里？
+表 3：220 Hz 与 880 Hz 的音高「中点」在哪里？
 
   算术中点 (220+880)/2       = 550.000 Hz   相对 220 Hz =  1586.3 cent
   几何中点 sqrt(220×880)     = 440.000 Hz   相对 220 Hz =  1200.0 cent
   两段音程应该相等：几何中点把 2400.0 cent 平分成两个 1200 cent。
-  算术中点偏出的 386.3 cent，就是「线性频率轴」的谎言。
+  算术中点偏出 386.3 cent，说明它没有平分音高距离。
 
-表 4：把连续频率离散成音级，省掉多少信息？
+表 4：等概率假设下的一次选择熵
 
-  连续频率（20~20000 Hz，1 Hz 分辨率）       14.29 bit
-  12 个音级（等概率）                         3.58 bit
-  压缩比                                       3.99 倍
+  频率候选（20~20000 Hz，1 Hz 间隔）         14.29 bit
+  12 个音级标签（等概率）                     3.58 bit
+  熵值之比（仅作规模比较）                     3.99 倍
 
-音阶把「无限种可能」压成「12 个可预测的标签」，这就是它好用的原因。
+这是对单次选择的简化比较，不代表音乐的实际码率。
 
 表 5：三个常用比值与毕达哥拉斯音差
 
@@ -324,7 +274,7 @@ Check five things:
 1. In Table 1 the first and last entries, A3 and A5, have coordinates $-1200$ and $+1200$, a difference of 2400 cents — two octaves, exactly as Postulate 0.2 says;
 2. In Table 2 the change is the same $+10\ \text{Hz}$ in both cases, yet it is 77.0 cents in the low register and only 19.6 cents in the high register (about one fifth of a semitone); each doubling of the reference frequency roughly halves the cent change — exactly as Postulate 0.1 says;
 3. In Table 3 the geometric midpoint 440 Hz splits 2400 cents into two equal pieces, while the arithmetic midpoint 550 Hz is off by 386.3 cents — the frequency axis is not the pitch axis;
-4. In Table 4, 14.29 bit versus 3.58 bit shows that a discrete scale compresses the space of choices by about a factor of 4 — a scale is a compression dictionary;
+4. Table 4 assumes equiprobability and compares the entropy of a single choice; the factor of about 4 is not music's actual bit rate;
 5. In Table 5, 23.460 cents is the difference between twelve perfect fifths and seven octaves; the circle of fifths does not return to its starting point after 12 steps — the main conflict of Chapter 4.
 
 <Box kind="pitfall" title="Common misconception: Hz is a linear pitch scale">

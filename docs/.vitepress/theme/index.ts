@@ -5,6 +5,7 @@ import Box from './components/Box.vue'
 import Figure from './components/Figure.vue'
 import AudioDemo from './components/AudioDemo.vue'
 import EuclideanRhythmLab from './components/EuclideanRhythmLab.vue'
+import TonalPathfinder from './components/TonalPathfinder.vue'
 import './custom.css'
 
 export default {
@@ -16,5 +17,6 @@ export default {
     app.component('Figure', Figure)
     app.component('AudioDemo', AudioDemo)
     app.component('EuclideanRhythmLab', EuclideanRhythmLab)
+    app.component('TonalPathfinder', TonalPathfinder)
   }
 }

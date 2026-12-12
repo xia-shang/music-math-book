@@ -100,7 +100,7 @@ This book reverses the order: **phenomenon → model → perception → system**
   </a>
   <a href="./chapters/07-rhythm">
     <span class="no">CH.07</span>
-    <span class="title">Rhythm: Fractals and Chaos</span>
+    <span class="title">Rhythm: Grouping, Accents, and Polyrhythms</span>
     <span class="desc">Euclidean algorithms, syncopation statistics, coprime polymeter.</span>
   </a>
   <a href="./chapters/08-melody">
@@ -110,7 +110,7 @@ This book reverses the order: **phenomenon → model → perception → system**
   </a>
   <a href="./chapters/09-topology">
     <span class="no">CH.09</span>
-    <span class="title">Tonality and Atonality: A Topology</span>
+    <span class="title">Tonal Space: The Circle of Fifths, Key Graphs, and Random Walks</span>
     <span class="desc">Circle-of-fifths geometry, modulation paths, atonal random walks.</span>
   </a>
 </div>

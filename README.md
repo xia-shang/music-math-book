@@ -44,9 +44,9 @@
 | | 4 | 律制的数学优化问题 | `code/ch04_tuning.py` |
 | | 5 | 音阶的生成算法 | `code/ch05_scale_search.py` |
 | 三 · 结构与时间 | 6 | 和声的线性代数模型 | `code/ch06_harmony.py` |
-| | 7 | 节奏的分形与混沌 | `code/ch07_rhythm.py` |
+| | 7 | 节奏：分组、重音与复合节奏 | `code/ch07_rhythm.py` |
 | | 8 | 旋律的统计学与信息论 | `code/ch08_melody.py` |
-| | 9 | 调性与离调的拓扑学 | `code/ch09_topology.py` |
+| | 9 | 调性空间：五度圈、调性图与随机游走 | `code/ch09_topology.py` |
 
 附录：数学工具速查 / 代码与实验环境 / 术语表 / 延伸阅读 / 习题答案。
 

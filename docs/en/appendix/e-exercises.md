@@ -37,7 +37,7 @@ Locate the layer first, then redo; do not start the whole problem over — that 
 
 **Problem 1**: The interval from 440 Hz to 660 Hz equals how many 12-TET semitones? How much wider than seven semitones is it?
 
-- **Approach**: use the coordinate formula of Theorem 0.1 directly; the ratio is $660/440=3/2$; semitones equal the cent value divided by 100.
+- **Approach**: use the cent-coordinate formula from Theorem 2.1 directly; the ratio is $660/440=3/2$; semitones equal the cent value divided by 100.
 - **Answer**: $1200\log_2(3/2)=701.9550$ ¢, i.e. $7.0196$ semitones; that is $1.9550$ ¢ wider than 7 semitones (700 ¢).
 - **Limits**: this "wider" is the difference of the just fifth relative to the 12-TET fifth, not an "intonation error"; Chapter 4 says the same thing the other way around: the 12-TET fifth is 1.955 ¢ narrower than the pure fifth.
 

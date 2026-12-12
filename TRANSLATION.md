@@ -80,8 +80,8 @@
 | 4 | Tuning Systems as an Optimization Problem |
 | 5 | Algorithms for Generating Scales |
 | 6 | Harmony as Linear Algebra |
-| 7 | Rhythm: Fractals and Chaos |
+| 7 | Rhythm: Grouping, Accents, and Polyrhythms |
 | 8 | Melody: Statistics and Information Theory |
-| 9 | Tonality and Atonality: A Topology |
+| 9 | Tonal Space: The Circle of Fifths, Key Graphs, and Random Walks |
 
 Appendices: A Mathematical Toolkit · B Code and Experiment Environment · C Glossary and Notation · D Further Reading · E Exercises and Answers.

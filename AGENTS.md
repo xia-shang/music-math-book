@@ -128,6 +128,7 @@ description: "一句话描述（30 字内）"
 | `<ConsonanceExplorer />` | 粗糙度交互演示 + Web Audio 试听 | 第 3 章；不要在组件外重复实现同一套模型 |
 | `<CentsRuler />` | 三种律制偏差对比 | 用在第 4 章 |
 | `<EuclideanRhythmLab />` | 欧几里得节奏可视化 + 节拍试听 | 第 7 章；k、n、BPM 联动，不依赖 WAV |
+| `<TonalPathfinder />` | 调性图最短路径演示 | 第 9 章；选择起点/目标调并调整跨模式罚分 |
 | `<Figure src="/figures/…" caption="…" />` | 脚本生成的 SVG 插图 | 先跑 `make_figures.py`；caption 写清「图在说明什么」，不要只写「如图」 |
 | `<AudioDemo src="/audio/…" title="…" hint="…" />` | 试听卡片 | 先跑 `make_audio.py`；hint 说明「该听哪个差异」；成对出现时用 `<div class="audio-row">` 包一层 |
 

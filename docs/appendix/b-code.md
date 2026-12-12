@@ -285,7 +285,7 @@ python code/make_audio.py     # docs/public/audio/*.wav（21 个）
   - 音色：衰减快 / 慢的两条谐波包络；
   - 节奏：E(3,8)、E(5,8)、E(5,13) 与 3:4 复合节奏；
   - 旋律：由第 8 章的马尔可夫链、固定种子生成。
-- **可交互试听**：第 3 章的 `<ConsonanceExplorer />` 直接用 Web Audio 合成当前音程；第 7 章的 `<EuclideanRhythmLab />` 可以拖动 k、n、速度并试听两小节，不需要额外音频文件。
+- **交互演示**：第 3 章的 `<ConsonanceExplorer />` 用 Web Audio 合成当前音程；第 7 章的 `<EuclideanRhythmLab />` 可联动调整 k、n、速度并试听；第 9 章的 `<TonalPathfinder />` 可调整起点、目标调与跨模式罚分，观察最短路径。后两者不依赖额外音频文件。
 
 <Box kind="note" title="想换自己的图？">
 

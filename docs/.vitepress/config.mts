@@ -51,9 +51,9 @@ const zhThemeConfig = {
         collapsed: false,
         items: [
           { text: '第 6 章 · 和声的线性代数', link: '/chapters/06-harmony' },
-          { text: '第 7 章 · 节奏的分形与混沌', link: '/chapters/07-rhythm' },
+          { text: '第 7 章 · 节奏：分组、重音与复合节奏', link: '/chapters/07-rhythm' },
           { text: '第 8 章 · 旋律的统计学', link: '/chapters/08-melody' },
-          { text: '第 9 章 · 调性的拓扑学', link: '/chapters/09-topology' }
+          { text: '第 9 章 · 调性空间：五度圈、调性图与随机游走', link: '/chapters/09-topology' }
         ]
       }
     ],
@@ -157,9 +157,9 @@ const enThemeConfig = {
         collapsed: false,
         items: [
           { text: 'Ch. 6 · Harmony as Linear Algebra', link: '/en/chapters/06-harmony' },
-          { text: 'Ch. 7 · Rhythm: Fractals and Chaos', link: '/en/chapters/07-rhythm' },
+          { text: 'Ch. 7 · Rhythm: Grouping, Accents, and Polyrhythms', link: '/en/chapters/07-rhythm' },
           { text: 'Ch. 8 · Melody: Statistics and Information', link: '/en/chapters/08-melody' },
-          { text: 'Ch. 9 · Tonality and Atonality: A Topology', link: '/en/chapters/09-topology' }
+          { text: 'Ch. 9 · Tonal Space: The Circle of Fifths, Key Graphs, and Random Walks', link: '/en/chapters/09-topology' }
         ]
       }
     ],

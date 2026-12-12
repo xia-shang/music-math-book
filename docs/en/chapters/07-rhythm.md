@@ -1,9 +1,9 @@
 ---
-title: "Chapter 7 · Rhythm: Fractals and Chaos"
+title: "Chapter 7 · Rhythm: Grouping, Accents, and Polyrhythms"
 description: "Turn drum patterns into integers with Euclid's algorithm, and measure syncopation with moments and weights."
 ---
 
-# Chapter 7 · Rhythm: Fractals and Chaos
+# Chapter 7 · Rhythm: Grouping, Accents, and Polyrhythms
 
 <div class="chapter-meta">
   <span>Estimated 45 minutes</span>
@@ -17,7 +17,7 @@ This chapter answers five questions:
 2. Given 3 onsets and 8 cells, how do you compute the most even placement?
 3. Syncopation makes listeners feel "off balance". Can that imbalance be written as a number?
 4. When 3:4 and 5:8 are overlaid, why is the period 12 and 40 rather than 7 and 13?
-5. Are the "fractal" and "chaos" in the title mathematics or rhetoric?
+5. Is the finite recursion in Euclidean rhythms a fractal? Does structural complexity imply chaos?
 
 Chapter 6 compressed harmony into 12-dimensional vectors. This chapter changes coordinates: time. Music's two basic dimensions—pitch and time—do the same thing mathematically: **discretize first, then look for patterns**. A scale cuts continuous frequency into 12 pitch classes; rhythm cuts continuous time into $n$ cells. The remaining question is identical: in these discrete cells, which patterns let the ear predict without becoming boring?
 
@@ -138,7 +138,7 @@ This theorem gives a combinatorial explanation of the balance of $E(3,8)$: there
 
 So where does the word "Euclidean" come from? $q$ and $r$ are exactly the quotient and remainder of $n$ divided by $k$, the first step of the Euclidean algorithm (repeated division). More beautiful is the recursive structure: take the positions of the long ($q+1$) gaps; they themselves form a rotation of $E(r,k)$. The long-gap positions of $E(5,8)$ are $\{0,1,3\}$, while $E(3,5)=\{0,2,4\}$; shifting the latter by one gives the former. The long-gap positions of $E(3,8)$, $\{0,1\}$, are $E(2,3)=\{0,2\}$ shifted by one. Thus repeated division with remainder on $(k,n)$ until $r=0$ terminates in lockstep with computing $\gcd(n,k)$.
 
-This "rhythm inside a rhythm" structure is what the title's "fractal" concretely refers to: the same rule repeating at several finite scales. It is **recursive self-similarity in a combinatorial sense**, not a geometric fractal with infinite detail; running more rounds of division will not produce a fractal dimension. So "fractal" here is a metaphor with a definite referent and should not be read as a strict classification of dynamical systems.
+This "rhythm inside a rhythm" structure is recursive self-similarity across a finite number of scales. It can be understood by analogy with fractals, but it is not a geometric fractal with infinite detail; running more rounds of division does not automatically produce a fractal dimension.
 
 <Box kind="pitfall" title="Common misconception: gaps differing by 1 imply maximal evenness">
 
@@ -468,13 +468,13 @@ $$
 
 Three main conclusions:
 
-- **Evenness can be written as a one-line formula**. The positions of $E(k,n)$ are given by $\lfloor(jn+k-1)/k\rfloor$, equivalent to the Bresenham criterion $(ik\bmod n)\lt k$. Its $k$ gaps take only $\lfloor n/k\rfloor$ or $\lceil n/k\rceil$, with exactly $r=n-qk$ long gaps; when $k\mid n$ it degenerates to a uniform grid. Having at most two gap sizes is only a necessary feature—the order of the gaps also takes part in the definition. Repeated division with remainder on $(k,n)$ gives the finite recursive self-similarity that the title's "fractal" borrows.
+- **Evenness can be written as a one-line formula**. The positions of $E(k,n)$ are given by $\lfloor(jn+k-1)/k\rfloor$, equivalent to the Bresenham criterion $(ik\bmod n)\lt k$. Its $k$ gaps take only $\lfloor n/k\rfloor$ or $\lceil n/k\rceil$, with exactly $r=n-qk$ long gaps; when $k\mid n$ it degenerates to a uniform grid. Having at most two gap sizes is only a necessary feature—the order of the gaps also takes part in the definition. Repeated division with remainder on $(k,n)$ reveals a finite recursive structure.
 - **Syncopation can be measured, but which ruler matters**. The syncopation degree $1-\frac1k\sum h(i)$ on $n=8$ gives $E(5,8)=0.6000 > E(3,8)=0.5417 > E(4,8)=0.5000 > E(1,8)=0$; the circular centroid's $R$ and direction add "which way it leans". Neither metric equals "ugly" or "sophisticated"; they only describe the shape of the accent distribution.
 - **The period of a polymeter is the product**. For coprime $m,n$ the overlaid period is $mn$, the distinct onset count is $m+n-1$, and the density is $(m+n-1)/(mn)$: 3:4 gives $6/12=0.5$, 5:8 gives $12/40=0.3$. The Klapp ring matrix rolls the two lines into a $0$-$1$ matrix on $\mathbb{Z}_m\times\mathbb{Z}_n$, with exactly one coincidence point.
 
-Back to the title: **"fractal" is a metaphor with a definite referent, and "chaos" is only rhetoric.** Euclidean rhythms do have finite recursive self-similarity, but no geometric fractal structure at infinite scale. The systems in this chapter are all finite-state and strictly periodic: $n$ cells admit only $2^n$ binary patterns, and a full period necessarily returns to the start. Chaos does not require "looking complex"; it has specific dynamical-systems criteria. Discrete systems can be chaotic, but one cannot use the word merely because "multi-layered periods sound complex". The polymeters here come from periods and phases, not from sensitive dependence on initial conditions.
+The recursion in Euclidean rhythms gives finite combinatorial self-similarity, not a geometric fractal at infinite scale. The rhythms constructed here are also finite-state and strictly periodic: $n$ cells admit only $2^n$ binary patterns, and a full period necessarily returns to the start. Chaos has specific dynamical-systems criteria; "multi-layered periods sound complex" is not enough. The polymeters here come from periods and phases, not from sensitive dependence on initial conditions.
 
-Finally, the five opening questions: grouping comes from discretizing into $n$ cells and $k$ onsets; $E(k,n)$ gives a maximally even representative using adjacent integer gaps and their constrained ordering; syncopation can be described by metric weights and circular statistics, but it does not equal ugliness; 3:4 and 5:8 have periods $12$ and $40$ because the overlay of coprime numbers has a product period; "fractal" means finite recursive self-similarity, and "chaos" here is only a metaphor.
+Finally, the five opening questions: grouping comes from discretizing into $n$ cells and $k$ onsets; $E(k,n)$ gives a maximally even representative using adjacent integer gaps and their constrained ordering; syncopation can be described by metric weights and circular statistics, but it does not equal ugliness; 3:4 and 5:8 have periods $12$ and $40$ because the overlay of coprime numbers has a product period; Euclidean rhythms have finite recursive structure, but that does not make them chaotic.
 
 The next chapter leaves "beat-by-beat" discrete time and turns to melody: treat a pitch-class sequence as a Markov chain, estimate style from transition probabilities, and use entropy and surprise to explain "unexpected yet inevitable".
 

@@ -100,7 +100,7 @@ features:
   </a>
   <a href="./chapters/07-rhythm">
     <span class="no">CH.07</span>
-    <span class="title">节奏的分形与混沌</span>
+    <span class="title">节奏：分组、重音与复合节奏</span>
     <span class="desc">欧几里得算法、切分音的统计、互质复节奏。</span>
   </a>
   <a href="./chapters/08-melody">
@@ -110,7 +110,7 @@ features:
   </a>
   <a href="./chapters/09-topology">
     <span class="no">CH.09</span>
-    <span class="title">调性的拓扑学</span>
+    <span class="title">调性空间：五度圈、调性图与随机游走</span>
     <span class="desc">五度圈的几何、转调的路径规划、无调性随机游走。</span>
   </a>
 </div>

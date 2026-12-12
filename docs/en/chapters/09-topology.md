@@ -1,9 +1,9 @@
 ---
-title: "Chapter 9 · Tonality and Atonality: A Topology"
+title: "Chapter 9 · Tonal Space: The Circle of Fifths, Key Graphs, and Random Walks"
 description: "A map of modulation and atonality drawn with the circle of fifths, a tonal graph, and random walks."
 ---
 
-# Chapter 9 · Tonality and Atonality: A Topology
+# Chapter 9 · Tonal Space: The Circle of Fifths, Key Graphs, and Random Walks
 
 <div class="chapter-meta">
   <span>Estimated 45 minutes</span>
@@ -189,6 +189,10 @@ To find shortest paths on a graph, use Dijkstra. It requires nonnegative edge we
 Complexity $O((V+E)\log V)$; here $V=24$, $E=108$, so it finishes instantly.
 
 </Box>
+
+Choose a source and destination, then adjust the mode-switch penalty to see how the shortest route and common-tone counts change. The default example matches Table 4: C major → F♯ minor.
+
+<TonalPathfinder />
 
 Table 4 of Experiment 9.1 gives two paths, both worth reading:
 

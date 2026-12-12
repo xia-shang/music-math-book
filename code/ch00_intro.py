@@ -7,8 +7,8 @@ ch00_intro.py —— 第 0 章配套实验：音名、频率、cent 与「对数
 输出：
     表 1  A3 ~ A5 的音名 / 频率 / 相对 A4 的音高坐标（cent）对照
     表 2  三组「同样 +10 Hz」的音程对比：听觉比较的是比值
-    表 3  算术中点与几何中点：耳朵认定的「中点」是几何中点
-    表 4  把连续频率离散成 12 个音级，能省掉多少信息
+    表 3  算术中点与几何中点：比较两种坐标下的「中点」
+    表 4  等概率假设下，频率候选与 12 个音级的一次选择熵
     表 5  三个常用比值与毕达哥拉斯音差（第 4 章伏笔）
 """
 
@@ -70,7 +70,7 @@ def table_log_ear() -> None:
 
 
 def table_midpoint() -> None:
-    print("\n表 3：220 Hz 与 880 Hz 的「中点」在哪里？\n")
+    print("\n表 3：220 Hz 与 880 Hz 的音高「中点」在哪里？\n")
     lo, hi = 220.0, 880.0
     arithmetic = (lo + hi) / 2.0
     geometric = math.sqrt(lo * hi)
@@ -80,21 +80,21 @@ def table_midpoint() -> None:
           f"   相对 220 Hz = {cents_of_ratio(geometric / lo):7.1f} cent")
     print(f"  两段音程应该相等：几何中点把 {cents_of_ratio(hi / lo):.1f} cent"
           " 平分成两个 1200 cent。")
-    print(f"  算术中点偏出的 {cents_of_ratio(arithmetic / geometric):.1f} cent"
-          "，就是「线性频率轴」的谎言。")
+    print(f"  算术中点偏出 {cents_of_ratio(arithmetic / geometric):.1f} cent，"
+          "说明它没有平分音高距离。")
 
 
 def table_entropy() -> None:
-    print("\n表 4：把连续频率离散成音级，省掉多少信息？\n")
+    print("\n表 4：等概率假设下的一次选择熵\n")
     continuum_bits = math.log2(20000 - 20 + 1)   # 20~20000 Hz，1 Hz 一格
     scale_bits = math.log2(12)                   # 12 个等概率音级
-    print("  " + pad("连续频率（20~20000 Hz，1 Hz 分辨率）", 40)
+    print("  " + pad("频率候选（20~20000 Hz，1 Hz 间隔）", 40)
           + pad(f"{continuum_bits:.2f} bit", 12, "right"))
-    print("  " + pad("12 个音级（等概率）", 40)
+    print("  " + pad("12 个音级标签（等概率）", 40)
           + pad(f"{scale_bits:.2f} bit", 12, "right"))
-    print("  " + pad("压缩比", 40)
+    print("  " + pad("熵值之比（仅作规模比较）", 40)
           + pad(f"{continuum_bits / scale_bits:.2f} 倍", 12, "right"))
-    print("\n音阶把「无限种可能」压成「12 个可预测的标签」，这就是它好用的原因。")
+    print("\n这是对单次选择的简化比较，不代表音乐的实际码率。")
 
 
 def table_ratios() -> None:

@@ -176,15 +176,21 @@ and within display precision each row's diagonal entry is the row maximum, consi
 
 </div>
 
-### 6.2.2 The Quadratic Form Is a Contraction of the "Chord × Pitch Class" Tensor
+### 6.2.2 The Quadratic Form: Summing Pairwise Consonance
 
-$\mathbf{v}^{\mathsf{T}} M \mathbf{v}$ can also be written as a tensor contraction. The outer product $\mathbf{v} \otimes \mathbf{v}$ is a $12\times12$ matrix that is 1 exactly when $(p,q)$ satisfy $p,q \in S$; it records "all ordered note pairs in the chord". Hence
+$\mathbf{v}^{\mathsf{T}} M \mathbf{v}$ has a simple role: it sums the consonance of every pair of notes in a chord. Definition 6.3 removes the diagonal self-pairs and divides by the number of distinct note pairs to obtain the average consonance. Tensor notation is one way to express this calculation, not a prerequisite for understanding the experiment's ranking.
+
+::: details Optional: The Tensor-Contraction Notation
+
+The outer product $\mathbf{v} \otimes \mathbf{v}$ is a $12\times12$ matrix that is 1 exactly when $(p,q)$ satisfy $p,q \in S$; it records "all ordered note pairs in the chord". Hence
 
 $$
 \mathbf{v}^{\mathsf{T}} M \mathbf{v} = \sum_{p,q} (\mathbf{v}\otimes\mathbf{v})_{pq} M_{pq} = \langle \mathbf{v}\otimes\mathbf{v},\, M\rangle_F,
 $$
 
-where the right side is the Frobenius inner product, with the outer product as a second-order tensor. In plain language: **multiply the chord's ordered note pairs by the interval consonance table term by term and sum, and you get the unnormalized total score**. Definition 6.3 still subtracts the diagonal terms and divides by the number of note pairs to obtain the average consonance between distinct notes. The matrix $M$ is the fixed "world model"; the vector $\mathbf{v}$ is the variable "query". The tensor contraction adds no new physics; it is only another notation for the same computation.
+where the right side is the Frobenius inner product. In plain language: multiply the chord's ordered note pairs by the pitch-class consonance table term by term and sum to get the unnormalized total score. The matrix $M$ is the fixed "world model"; the vector $\mathbf{v}$ is the variable "query". Tensor contraction adds no new physics; it is only another notation for the same computation.
+
+:::
 
 Because $M$ is fixed, the scores of all $k$-note chords in chord space can be computed in one pass. Table 3 of Experiment 6.1 is the ranking of all 220 trichords:
 
@@ -277,9 +283,9 @@ $$
 
 Each row sums to 1, and **the diagonal entry exceeds any off-diagonal entry in the same row**: functions have inertia and do not change on every beat. Note that $P_{SD} = 0.034$ is pitifully small and $P_{DS} = 0.042$ is also small—this corresponds directly to the distance $6$ for $S \to D$ and $D \to S$. The "shape" of the matrix is a shadow of the distance structure.
 
-### 6.3.3 A Markov Chain and Its Stationary Distribution
+### 6.3.3 A Three-State Markov Example: Long-Run Shares
 
-Treat a function as a state; the next beat's function depends only on the current function. This is a three-state Markov chain:
+Treat a function as a state; if the next beat's function depends only on the current one, we get a three-state Markov chain. Here it describes transitions and long-run shares among T, S, and D; Chapter 8 extends the same tool to pitch-class sequences and discusses estimating parameters from a corpus:
 
 $$
 \boldsymbol{\pi}_{t+1} = \boldsymbol{\pi}_t P,
