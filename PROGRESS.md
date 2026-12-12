@@ -32,6 +32,7 @@
 | T20 | 导论与实验可读性校订 | `docs/chapters/00-introduction.md`、`docs/en/chapters/00-introduction.md`、`code/ch00_intro.py` | ✅ 2026-12-12 | 补明熵比较的等概率前提，避免把有限频率候选说成无限可能或把字母表熵值比误读为音乐码率；收紧算术/几何中点解释；脚本输出与中英文实验块逐字一致；全书 Python 脚本通过，双语构建通过 |
 | T21 | 章节组织与选读层级优化 | 第 0、4、6、8 章中英文页面 | ✅ 2026-12-12 | 第 0 章将惊讶度与 cent 同构的正式定义/证明收回直觉预告，完整形式化集中到第 8、2 章；第 4 章 22 shruti / Bohlen–Pierce 案例与第 6 章张量记法改为选读折叠块；第 6、8 章明确标示三状态链到音级序列的递进关系。未改锁定的首页/导航，因此第 7、9 章标题调整暂缓 |
 | T22 | 全书协调审校、标题同步与交互扩展 | 第 7、9 章中英文页、导航/首页/路线图、`TonalPathfinder.vue`、`scripts/check.mjs` | ✅ 2026-12-12 | 通篇核对章节主线、章末预告、术语与示例引用；第 7、9 章标题在正文、首页、导航、计划、README 与翻译规范同步；修正导论删去定理 0.1 后附录 E 的旧引用；新增双语调性最短路径交互并登记组件 API；补齐 package 中已声明但缺失的检查脚本。交互默认路径及罚分变化已在浏览器核验；全书 Python 脚本、`pnpm check` 与双语构建均通过 |
+| T23 | CI 构建内存上限修复 | `.github/workflows/deploy.yml` | ✅ 2026-12-12 | CI 的 Node 默认堆上限约 2 GB，VitePress 双语构建 OOM；仅为 Build site 步骤设置 `NODE_OPTIONS=--max-old-space-size=3072`。本地按同一参数 `pnpm build` 成功（84.06s），`pnpm check` 通过 |
 
 ## 已锁定的文件（不要重写）
 
@@ -62,4 +63,5 @@
 - 2026-12-12 / T20 / 导论可读性校订：明确两组熵值都假设等概率，有限候选数与实际音乐码率分开说明；脚本、中英实验输出逐字比对通过。`code/ch00..ch09` 全部运行成功；`pnpm build` 81.69s 通过。
 - 2026-12-12 / T21 / 章节组织优化：精简导论重复的形式化定义与证明；把第 4 章特殊律制案例、第 6 章张量推导折叠为选读；补足第 6、8 章概念递进提示。锁定的首页与 VitePress 导航仍使用第 7、9 章旧标题，未擅自改动。`code/ch00..ch09` 全部运行成功；`pnpm build` 90.63s 通过。
 - 2026-12-12 / T22 / 通篇协调审校并同步第 7、9 章标题；删除第 7 章与旧标题绑定的提法；补上第 0 章精简后附录 E 的失效定理引用；新增双语 `<TonalPathfinder />`，浏览器核验起点变化与罚分变化会更新路径；补齐缺失的 `scripts/check.mjs`（标准库实现）。`code/ch00..ch09` 全部运行成功，`pnpm check` 通过，`pnpm build` 93.28s 通过。
+- 2026-12-12 / T23 / 针对 Actions 的 Node 堆 OOM，在 deploy workflow 的构建步骤设置 3 GB heap limit；`NODE_OPTIONS=--max-old-space-size=3072 pnpm build` 本地复跑 84.06s 通过，`pnpm check` 通过。
 

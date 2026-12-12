@@ -49,6 +49,9 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build site
+        # The bilingual VitePress build can exceed Node 20's default ~2 GB heap.
+        env:
+          NODE_OPTIONS: --max-old-space-size=3072
         run: pnpm build
 
       - name: Setup Pages
